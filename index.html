@@ -1,1 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+    background: radial-gradient(ellipse at top, #26466c, #0c172a 72%); color: #f9f4e9;
+    font: 1rem system-ui, sans-serif; }
+  main { width: min(100%, 410px); padding: clamp(24px, 7vw, 40px); text-align: center;
+    border: 1px solid #889dbd; border-radius: 24px; background: #14243b;
+    box-shadow: 0 20px 70px #060e1c88; }
+  .star { color: #eacd98; font-size: 2rem; }
+  h1 { margin: 8px 0 26px; font: 2.8rem Georgia, serif; }
+  label { display: block; text-align: left; margin-bottom: 8px; }
+  select, button { width: 100%; min-height: 48px; border-radius: 10px; font: inherit; }
+  select { padding: 10px; color: inherit; background: #1c304c; border: 1px solid #889dbd; }
+  button { margin-top: 14px; border: 0; background: #eacd98; color: #202237; font-weight: 700; cursor: pointer; }
+  #recipient { display: block; margin-top: 8px; color: #eacd98; font: 2.5rem Georgia, serif; }
+  .note { margin: 22px 0 0; color: #bdcbe0; font-size: .875rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="star" aria-hidden="true">✦</div>
+  <h1>Secret Santa</h1>
+  <form id="reveal-form">
+    <label for="participant">Choose your name</label>
+    <select id="participant" required>
+      <option value="" selected disabled>Select your name</option>
+      <option>Ilona</option>
+      <option>Armen</option>
+      <option>Liana</option>
+      <option>Maria</option>
+    </select>
+    <button type="submit">Reveal my person</button>
+  </form>
+  <section id="result" hidden>
+    <p role="status">You’re Secret Santa for <strong id="recipient"></strong></p>
+    <button id="hide" type="button">Hide and pass it on</button>
+  </section>
+  <p class="note">Demo draw · Anyone can select any name.</p>
+</main>
+<script>
+  // Fixed sample assignments so every copy of this demo shows the same draw.
+  const assignments = {
+    Ilona: "Liana",
+    Armen: "Ilona",
+    Liana: "Maria",
+    Maria: "Armen"
+  }
 
+  const form = document.querySelector("#reveal-form")
+  const participant = document.querySelector("#participant")
+  const result = document.querySelector("#result")
+  const recipient = document.querySelector("#recipient")
+  const hide = document.querySelector("#hide")
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault()
+    recipient.textContent = assignments[participant.value]
+    form.hidden = true
+    result.hidden = false
+    hide.focus()
+  })
+
+  hide.addEventListener("click", () => {
+    result.hidden = true
+    recipient.textContent = ""
+    form.reset()
+    form.hidden = false
+    participant.focus()
+  })
+</script>
+</body>
+</html>
